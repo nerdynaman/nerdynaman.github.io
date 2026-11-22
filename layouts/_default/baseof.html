@@ -48,5 +48,10 @@
     <button type="button" class="image-close" aria-label="Close image">Close ×</button>
     <img alt="">
   </dialog>
+  {{ if not hugo.IsServer }}
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8416d4ba0ef24736ab85216d839f1161"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+  {{ end }}
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Naman Aggarwal — portfolio
 
-A small, custom Hugo site: Lora prose, Inter navigation, warm ivory and rust. No theme modules, frontend build pipeline, third-party font requests, analytics, or database.
+A small, custom Hugo site: Lora prose, Inter navigation, warm ivory and rust. No theme modules, frontend build pipeline, third-party font requests, or database. Cloudflare Web Analytics is included in the shared base layout and is disabled during `hugo server`.
 
 ## Preview
 
@@ -56,17 +56,13 @@ Install `playwright-core` outside the repository and point `NODE_PATH` at that i
 
 ## Deployment
 
-Temporarily, GitHub Pages serves the locally built `docs/` directory on `main`. In the repository's **Settings → Pages**, set **Source: Deploy from a branch**, **Branch: main**, and **Folder: /docs**.
+The site is built and deployed by `.github/workflows/publish.yaml` on every push to `main` and on manual `workflow_dispatch`. GitHub Pages uses **Source: GitHub Actions**; the workflow builds with Hugo 0.126.3, runs `python3 tests/check_site.py public`, and deploys the `public` artifact.
 
-After changing content or layouts, rebuild and validate before committing both the source changes and generated output:
+Local validation uses the same build and checks:
 
 ```sh
-hugo --minify --cleanDestinationDir --destination docs
-python3 tests/check_site.py docs
+hugo --minify --destination public
+python3 tests/check_site.py public
 ```
 
-Use Hugo 0.126.3. Production builds exclude drafts; never use `--buildDrafts` with the tracked `docs/` directory. `static/.nojekyll` is copied into the output so Pages serves the generated site without Jekyll processing. `--cleanDestinationDir` removes obsolete generated files.
-
-The custom build-and-deploy workflow is manual-only during this arrangement. GitHub's own Pages deployment workflow still runs for branch publishing, so this does not guarantee a bypass of an account-level Actions lock.
-
-To restore automatic deployment after the lock is resolved, switch Pages' source back to **GitHub Actions** and restore the `push` (branch `main`) and `pull_request` triggers in `.github/workflows/publish.yaml`. The tracked `docs/` output can then be removed. No changes are deployed by running the local preview.
+Production builds exclude drafts; never use `--buildDrafts` for the deployed output. The legacy `docs/` directory is not used by the workflow and is left untouched.
