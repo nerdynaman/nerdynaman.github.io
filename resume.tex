@@ -16,11 +16,11 @@
 \urlstyle{same}
 \raggedright
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{7pt}
+\titlespacing*{\section}{0pt}{4pt}{5pt}
 \setlist[itemize]{leftmargin=1.3em,topsep=2pt,itemsep=0.5pt,parsep=0pt,partopsep=0pt}
 \newcommand{\project}[2]{\par\vspace{3pt}\hspace*{0.7em}\textbf{#1} {\small\textit{| #2}}\par}
 \newenvironment{projectitems}{\begin{itemize}[leftmargin=2.2em]}{\end{itemize}}
-\newcommand{\employmentbreak}{\par\vspace{9pt}}
+\newcommand{\employmentbreak}{\par\vspace{6pt}}
 \newcommand{\technologies}[1]{\par{\small\textit{#1}}\par}
 \begin{document}
 \begin{center}
@@ -32,9 +32,9 @@ Delhi, India \enspace | \enspace \href{mailto:namanagg1930@gmail.com}{namanagg19
 \end{center}
 \vspace{-7pt}
 \section{Professional Summary}
-As part of Oracle Cloud's Security Platform Engineering team, I work on building backend systems that detect threats for cloud users and an agentic data platform where analysts use AI agents to investigate security events with the latest data. I work on managing the infrastructure behind both, checking data completeness, and making data faster to ingest and query. My work on the search platform helped save approximately \textbf{\$80 million in production infrastructure costs}.
+As part of OCI's Platform Engineering team, I work on building detection and data platforms that let analysts and AI agents actively investigate security events using the latest data. My work spans infrastructure management, low latency data ingestion and querying, and AI agent development. My work on the search platform has helped in saving approximately \textbf{\$80 million in production infrastructure costs}.
 \section{Experience}
-\textbf{Oracle Cloud --- Member of Technical Staff}\hfill Jul 2025 -- Present\\
+\textbf{Oracle (OCI) --- Member of Technical Staff}\hfill Jul 2025 -- Present\\
 \hspace*{0.7em}\textit{Security Platform Engineering}
 \project{Cloud Security Search Platform}{Java, Spark, Airflow, OpenSearch, Delta Lake, OCI, Model Context Protocol (MCP)}
 \begin{projectitems}
@@ -50,13 +50,13 @@ As part of Oracle Cloud's Security Platform Engineering team, I work on building
 \item Developed internal rate limiters to smooth bursty output traffic, reducing \textbf{required Kafka write throughput capacity by 80\%}.
 \item Introduced batching and memory optimizations in detection jobs, reducing \textbf{memory consumption by 21\%}.
 \end{projectitems}
-\project{Unified Data Catalog}{Java, Spark, Airflow, OCI Data Flow, Delta Lake, ADW, OpenSearch, MCP}
+\project{AI Agents}{Java, React, TypeScript, LLMs, Model Context Protocol (MCP), OCI}
 \begin{projectitems}
-\item Own the end to end data catalog, unifying metadata across \textbf{Delta Lake, Oracle ADW, and OpenSearch} through Spark based collection and enrichment pipelines orchestrated with Apache Airflow on OCI Data Flow.
-\item Integrated the catalog with the \textbf{MCP server} for data discovery by users, release agents, and other AI agents.
+\item \textbf{Insight Lens:} Contributed to a conversational AI assistant enabling \textbf{natural language investigations of cloud resources and security data}, combining LLM orchestration, MCP based data discovery and querying, and multi turn conversation context.
+\item \textbf{Triage Agent:} Automated operational incident investigation through a \textbf{self managed MCP server} exposing platform components, logs, and metrics. Generated root cause assessments and structured ticket updates, using a \textbf{vector database to store historical RCAs and retrieve similar incidents} to inform subsequent investigations.
 \end{projectitems}
 \employmentbreak
-\textbf{Oracle Cloud --- Engineering Intern}\hfill May 2024 -- Jul 2024
+\textbf{Oracle (OCI) --- Engineering Intern}\hfill May 2024 -- Jul 2024
 \technologies{Java, Apache Spark, Apache Airflow, Delta Lake, Grafana, OCI Object Storage, OCI Data Flow}
 \begin{itemize}
 \item Developed a Java and Apache Spark application, orchestrated through Apache Airflow, using custom algorithms to validate data completeness and monitor timeouts for \textbf{100+ concurrent ingestion jobs}.
