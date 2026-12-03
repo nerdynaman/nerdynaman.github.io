@@ -41,18 +41,18 @@ As part of OCI's Platform Engineering team, I work on building detection and dat
 \item Own the ingestion layer of an OpenSearch based security search platform replacing the existing \textbf{CrowdStrike NG SIEM} solution, enabling analysts to investigate OCI security events and audit logs while reducing combined ingestion and search infrastructure costs by \textbf{97.5\% compared with the previous design}.
 \item Supported aggregate ingestion rates of approximately \textbf{1 million records/s} and \textbf{974 MB/s across all regions}.
 \item Kept regional p99 ingestion latency within \textbf{2 minutes across 55 regions}, measured from Delta commit to OpenSearch write completion.
-\item Processed backlogs at \textbf{12.39$\times$ real time}, handling one hour of data in approximately \textbf{4.8 minutes}.
+\item Processed backlogs at \textbf{12.39$\times$ the real time ingestion rate}, handling one hour of data in about \textbf{4.8 minutes}.
 \item Integrated OpenSearch with the platform's \textbf{MCP server}, enabling user agents to query recent security data.
 \end{projectitems}
 \project{Distributed Query Engine}{Java, Spark SQL, Airflow, OCI Streaming (Kafka)}
 \begin{projectitems}
-\item Own the \textbf{Query Engine and stream publishing architecture}, executing regional detection rules and routing security signals and findings for global aggregation and Oracle Cloud Guard integration.
+\item Own the \textbf{Query Engine and stream publishing architecture} for executing regional detection rules and routing security signals and findings for global aggregation and Oracle Cloud Guard integration.
 \item Developed internal rate limiters to smooth bursty output traffic, reducing \textbf{required Kafka write throughput capacity by 80\%}.
 \item Introduced batching and memory optimizations in detection jobs, reducing \textbf{memory consumption by 21\%}.
 \end{projectitems}
 \project{AI Agents}{Java, React, TypeScript, LLMs, Model Context Protocol (MCP), OCI}
 \begin{projectitems}
-\item \textbf{Insight Lens:} Contributed to a conversational AI assistant enabling \textbf{natural language investigations of cloud resources and security data}, combining LLM orchestration, MCP based data discovery and querying, and multi turn conversation context.
+\item \textbf{Insight Lens:} Contributed to a conversational AI assistant enabling \textbf{natural language investigations of cloud resources and security data}, combining LLM orchestration, data discovery and querying through MCP, and context across multiple conversation turns.
 \item \textbf{Triage Agent:} Automated operational incident investigation through a \textbf{self managed MCP server} exposing platform components, logs, and metrics. Generated root cause assessments and structured ticket updates, using a \textbf{vector database to store historical RCAs and retrieve similar incidents} to inform subsequent investigations.
 \end{projectitems}
 \employmentbreak
@@ -83,7 +83,7 @@ B.Tech. (CSE with Honours)\hfill\textbf{CGPA: 9.09/10}
 \end{itemize}
 \section{Achievements \& Responsibilities}
 \begin{itemize}
-\item Received \textbf{Oracle Spot Awards twice (Q4 '25 and Q2 '26)}.
+\item Received \textbf{two Oracle Spot Awards (Q4 '25 and Q2 '26)}.
 \item \textbf{Dean's List for Academic Excellence:} 2023--24 and 2024--25.
 \item Technical Team Member, OWASP; Coordinator, Astronauts Club, IIIT Delhi.
 \end{itemize}
