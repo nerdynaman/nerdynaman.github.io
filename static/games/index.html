@@ -62,7 +62,7 @@ small{display:block;color:#bfceda;font-size:clamp(10px,.86vw,13px);text-transfor
 #notice,#loading{top:auto;bottom:24%;background:#092339ea;max-width:90vw;text-align:center;white-space:normal;justify-content:center;min-width:max-content}
 #overlay,#rotate{z-index:8;display:flex;align-items:center;justify-content:center;background:#091f3399;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #dialog{width:min(94vw,550px);padding:28px;background:#0b1e30f5;border-radius:22px;max-height:92dvh;overflow:auto;touch-action:pan-y}
-#tag{color:var(--mint)}h1{font-size:32px;letter-spacing:-.04em;margin:5px 0 8px}p{font-size:14px;color:#dae8f4;line-height:1.45;margin:8px 0 16px}
+#tag{color:var(--mint)}h1,#dialogTitle{font-size:32px;letter-spacing:-.04em;margin:5px 0 8px}p{font-size:14px;color:#dae8f4;line-height:1.45;margin:8px 0 16px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:18px 0;font-size:14px}.keys div{display:flex;align-items:center;gap:9px}
 kbd{min-width:58px;text-align:center;padding:4px 6px;border:var(--edge);background:#e0ebff0d;font:600 13px ui-monospace,monospace;border-radius:6px}
 .prefs,.buttons{gap:10px 14px;flex-wrap:wrap;font-size:14px}.prefs label{display:flex;align-items:center;gap:5px;cursor:pointer}.prefs{padding:15px 0;border-block:var(--edge);margin-bottom:20px}
@@ -90,7 +90,7 @@ input{accent-color:var(--mint);cursor:pointer}.buttons button{padding:12px 14px;
  body:not(.tilt) #arrows{display:grid;grid-template-columns:repeat(3,clamp(40px,5.65vw,62px));gap:4px}
  #arrows button{aspect-ratio:1;font-size:22px;border-radius:12px}#arrows button:last-child{grid-column:2}#arrows button:active{background:#267468}
  #warning{top:23%;font-size:12px;padding:6px 10px}#notice{bottom:auto;top:21%;font-size:12px;min-width:0;width:max-content}#marker{font-size:11px}#marker i{width:16px;height:16px}#vector{width:40px}
- .touchHelp{display:block}.prefs #sensitivity{display:flex}#sensitivity input{width:82px}#dialog{padding:16px 21px;width:min(92vw,620px)}h1{font-size:23px;margin:1px 0}p{font-size:13px;margin:4px 0 8px}
+ .touchHelp{display:block}.prefs #sensitivity{display:flex}#sensitivity input{width:82px}#dialog{padding:16px 21px;width:min(92vw,620px)}h1,#dialogTitle{font-size:23px;margin:1px 0}p{font-size:13px;margin:4px 0 8px}
  .prefs{font-size:12px;margin-bottom:9px;padding:6px 0;gap:5px 10px}.buttons{gap:6px;font-size:13px}.buttons button{padding:10px 14px}
 }
 @media(max-width:740px){.option svg:first-child{display:none}.option{gap:3px;padding:6px}.option strong{font-size:13px}#start{font-size:13px;padding:8px;gap:3px;margin-left:3px}#instruction{max-width:34vw;font-size:12px;left:47%;padding:6px 8px}#phaseIcon{display:none}#instruments>div{padding:0 1vw}#instruments small{font-size:8px}#instruments strong{font-size:14px}#arrows{gap:2px!important}#arrows button{font-size:18px}}
@@ -187,12 +187,12 @@ body.play #modes,body:not(.combat) .combatKeys,.engaged #brake{display:none}
 .accident #overlay{align-items:flex-end;background:linear-gradient(transparent 45%,#09132082);backdrop-filter:none;-webkit-backdrop-filter:none}
 .accident #dialog{margin-bottom:var(--bottom);width:auto;max-width:calc(100vw - var(--left) - var(--right));padding:18px 24px;border-radius:18px;background:#0b1e30e8}
 .accident #tag{color:#ffbd83}
-.accident h1{font-size:25px;margin:4px 0}
+.accident #dialogTitle{font-size:25px;margin:4px 0}
 .accident #summary{margin:0 0 14px}
 @media(pointer:coarse),(max-height:540px){
  .accident #dialog{padding:11px 16px;border-radius:13px}
  .accident #tag{font-size:9px}
- .accident h1{font-size:19px;margin:1px 0}
+ .accident #dialogTitle{font-size:19px;margin:1px 0}
  .accident #summary{font-size:12px;margin:0 0 6px}
  .accident .buttons button{min-height:39px;padding:8px 12px}
 }
@@ -441,7 +441,7 @@ body.campaign:not(.play) #shade{background:linear-gradient(90deg,#041427df 0%,#0
 <button id="skip" class="glass" hidden>Skip <span aria-hidden="true">›</span></button>
 <div id="overlay" hidden>
  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" class="glass">
- <small id="tag">Flightline</small><h1 id="dialogTitle">Flight paused</h1><p id="summary"></p>
+ <small id="tag">Flightline</small><h2 id="dialogTitle">Flight paused</h2><p id="summary"></p>
  <div id="settings">
   <p id="report"></p>
   <div class="keys">
